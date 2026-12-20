@@ -1,0 +1,729 @@
+# Reviewed source policies. No deprecated Chainalysis oracle.
+{
+  "version": 1,
+  "sources": [
+    {
+      "key": "ofac",
+      "display_name": "OFAC Sanctions List Service",
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "ofac",
+      "update_mode": "full",
+      "schedule_seconds": 21600,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "sanctionslistservice.ofac.treas.gov",
+        "ofac.treasury.gov"
+      ],
+      "enabled": true,
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/download/SDN.XML",
+      "required": true
+    },
+    {
+      "key": "uk",
+      "display_name": "UK Sanctions List",
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin"
+      ],
+      "parser": "uk",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "OGL-3.0; Contains public sector information licensed under the Open Government Licence v3.0.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "sanctionslist.fcdo.gov.uk",
+        "www.gov.uk"
+      ],
+      "enabled": true,
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+      "required": true
+    },
+    {
+      "key": "nbctf",
+      "display_name": "Israel NBCTF cryptocurrency seizure orders",
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin"
+      ],
+      "parser": "nbctf",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "nbctf.mod.gov.il",
+        "matal.mod.gov.il"
+      ],
+      "enabled": true,
+      "url": "https://matal.mod.gov.il/",
+      "required": true,
+      "export_type": "seizureAndForfeitureOrderCryptocurrency"
+    },
+    {
+      "key": "japan",
+      "display_name": "Japan Ministry of Finance sanctions",
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin"
+      ],
+      "parser": "japan",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "Japan Government Standard Terms of Use 2.0 / Public Data License 1.0; attribution; third-party material excluded.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "www.mof.go.jp"
+      ],
+      "enabled": true,
+      "url": "https://www.mof.go.jp/policy/international_policy/gaitame_kawase/gaitame/economic_sanctions/list.html",
+      "required": true
+    },
+    {
+      "key": "fbi",
+      "display_name": "FBI official crypto alerts",
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "fbi",
+      "update_mode": "discovery",
+      "schedule_seconds": 86400,
+      "license": "Original US federal government alerts; public factual identifiers; retain FBI/IC3 attribution. Third-party materials excluded.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "www.fbi.gov",
+        "fbi.gov",
+        "www.ic3.gov",
+        "ic3.gov"
+      ],
+      "enabled": true,
+      "url": "https://www.fbi.gov/investigate/cyber/alerts",
+      "required": false
+    },
+    {
+      "key": "ransomwhere",
+      "display_name": "Ransomwhere Bitcoin reports",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "bitcoin"
+      ],
+      "parser": "ransomwhere",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "CC-BY-4.0, verified Zenodo record 13999026; retain attribution and 90-day publication delay.",
+      "commercial_use": "attribution-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "api.ransomwhe.re",
+        "ransomwhe.re",
+        "raw.githubusercontent.com"
+      ],
+      "enabled": true,
+      "url": "https://api.ransomwhe.re/export",
+      "required": false
+    },
+    {
+      "key": "tether-ethereum",
+      "display_name": "Tether USDT ethereum",
+      "authority_level": "issuer",
+      "trust_tier": "issuer",
+      "source_type": "issuer",
+      "networks": [
+        "ethereum"
+      ],
+      "parser": "tether",
+      "update_mode": "events-and-daily-state",
+      "schedule_seconds": 60,
+      "license": "Public on-chain issuer state; official deployed contract only.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "ethereum-rpc.publicnode.com",
+        "eth.drpc.org",
+        "rpc.mevblocker.io"
+      ],
+      "enabled": true,
+      "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "start_block": 4634748,
+      "required": true,
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "key": "tether-tron",
+      "display_name": "Tether USDT tronMainnet",
+      "authority_level": "issuer",
+      "trust_tier": "issuer",
+      "source_type": "issuer",
+      "networks": [
+        "tronMainnet"
+      ],
+      "parser": "tether",
+      "update_mode": "events-and-daily-state",
+      "schedule_seconds": 60,
+      "license": "Public on-chain issuer state; official deployed contract only.",
+      "commercial_use": "public-facts-only",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "api.trongrid.io"
+      ],
+      "enabled": true,
+      "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "start_block": 0,
+      "required": true,
+      "url": "https://tether.to/en/supported-protocols/"
+    },
+    {
+      "key": "graphsense",
+      "display_name": "Graphsense",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "evm",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "graphsense",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "Per-TagPack license required; no blanket data-license assumption",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com",
+        "api.github.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "forta",
+      "display_name": "Forta",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "evm",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "forta",
+      "update_mode": "on-demand",
+      "schedule_seconds": 3600,
+      "license": "Forta API access and label terms; configured token",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "api.forta.network"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "tronscan",
+      "display_name": "Tronscan",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "tronMainnet"
+      ],
+      "parser": "tronscan",
+      "update_mode": "on-demand",
+      "schedule_seconds": 3600,
+      "license": "TRONSCAN API terms and key; cached account risk tags",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "apilist.tronscanapi.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "redstone",
+      "display_name": "Redstone",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "evm",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "redstone",
+      "update_mode": "cross-check",
+      "schedule_seconds": 86400,
+      "license": "Verified deployed EVM oracle only; configured approved contract required",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "ethereum-rpc.publicnode.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "chainabuse",
+      "display_name": "Chainabuse",
+      "authority_level": "community",
+      "trust_tier": "community",
+      "source_type": "community",
+      "networks": [
+        "evm",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "chainabuse",
+      "update_mode": "on-demand",
+      "schedule_seconds": 3600,
+      "license": "Standard free API is not a bulk source; approved API access only",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "api.chainabuse.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "scamsniffer",
+      "display_name": "Scamsniffer",
+      "authority_level": "community",
+      "trust_tier": "community",
+      "source_type": "community",
+      "networks": [
+        "evm",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "scamsniffer",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "GPL-3.0 domain feed only; legacy addresses stopped updating February 2024",
+      "commercial_use": "requires-review",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "opensanctions",
+      "display_name": "OpenSanctions",
+      "authority_level": "licensed-only",
+      "trust_tier": "licensed-only",
+      "source_type": "licensed-only",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin"
+      ],
+      "parser": "opensanctions",
+      "update_mode": "full",
+      "schedule_seconds": 21600,
+      "license": "CC BY-NC 4.0 for noncommercial use; commercial use requires separate license",
+      "commercial_use": "commercial-license-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "data.opensanctions.org"
+      ],
+      "enabled": false,
+      "commercial_license_required": true,
+      "schema_migration": {
+        "effective_date": "2026-12-15",
+        "sanction_date_fields": [
+          "listingDate",
+          "startDate",
+          "modifiedAt"
+        ],
+        "nullable_dates": true,
+        "reconcile_changed_sanction_ids": true,
+        "distinguish_source_and_processing_changes": true,
+        "normalize_line_endings": true,
+        "preserve_statement_provenance": true,
+        "entity_origin_optional": true
+      },
+      "noncommercial_use": "CC-BY-NC-4.0",
+      "url": "https://data.opensanctions.org/datasets/latest/sanctions/index.json",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "attribution": "OpenSanctions Consolidated Sanctions; filtered and normalized by Shixpeer"
+    },
+    {
+      "key": "mew-ethereum-lists",
+      "display_name": "mew-ethereum-lists",
+      "authority_level": "legacy",
+      "trust_tier": "legacy",
+      "source_type": "legacy",
+      "networks": [
+        "evm"
+      ],
+      "parser": "legacy",
+      "update_mode": "full",
+      "schedule_seconds": 604800,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "archive-license-review-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false,
+      "url": "https://raw.githubusercontent.com/MyEtherWallet/ethereum-lists/master/src/addresses/addresses-darklist.json"
+    },
+    {
+      "key": "etherscamdb",
+      "display_name": "etherscamdb",
+      "authority_level": "legacy",
+      "trust_tier": "legacy",
+      "source_type": "legacy",
+      "networks": [
+        "evm"
+      ],
+      "parser": "legacy",
+      "update_mode": "full",
+      "schedule_seconds": 604800,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "archive-license-review-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "cryptoscamdb",
+      "display_name": "cryptoscamdb",
+      "authority_level": "legacy",
+      "trust_tier": "legacy",
+      "source_type": "legacy",
+      "networks": [
+        "evm"
+      ],
+      "parser": "legacy",
+      "update_mode": "full",
+      "schedule_seconds": 604800,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "archive-license-review-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "forta-labelled-datasets",
+      "display_name": "forta-labelled-datasets",
+      "authority_level": "legacy",
+      "trust_tier": "legacy",
+      "source_type": "legacy",
+      "networks": [
+        "evm"
+      ],
+      "parser": "legacy",
+      "update_mode": "full",
+      "schedule_seconds": 604800,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "archive-license-review-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "bitcoinabuse-historical",
+      "display_name": "bitcoinabuse-historical",
+      "authority_level": "legacy",
+      "trust_tier": "legacy",
+      "source_type": "legacy",
+      "networks": [
+        "bitcoin"
+      ],
+      "parser": "legacy",
+      "update_mode": "full",
+      "schedule_seconds": 604800,
+      "license": "Public factual identifiers; retain attribution and evidence URL.",
+      "commercial_use": "archive-license-review-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "enabled": false
+    },
+    {
+      "key": "goplus",
+      "display_name": "GoPlus Security public address labels",
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "tronMainnet"
+      ],
+      "parser": "goplus",
+      "update_mode": "on-demand",
+      "schedule_seconds": 600,
+      "license": "Public API for wallet integration; attributed derived labels, no bulk database redistribution.",
+      "commercial_use": "api-integration-only",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "docs.gopluslabs.io",
+        "api.gopluslabs.io"
+      ],
+      "enabled": false,
+      "url": "https://docs.gopluslabs.io/reference/addresscontractusingget_1",
+      "required": false
+    },
+    {
+      "authority_level": "official",
+      "trust_tier": "official",
+      "source_type": "official",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin",
+        "solana",
+        "polygon",
+        "evm"
+      ],
+      "parser": "france",
+      "update_mode": "full",
+      "schedule_seconds": 21600,
+      "license": "DG Trésor — Licence Ouverte / Open Licence 2.0; retain attribution and publication date.",
+      "commercial_use": "attribution-required",
+      "automatic_enforcement": true,
+      "evidence_hosts": [
+        "gels-avoirs.dgtresor.gouv.fr"
+      ],
+      "enabled": true,
+      "required": false,
+      "key": "france_dg_tresor",
+      "display_name": "France DG Trésor",
+      "url": "https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-flux-json"
+    },
+    {
+      "authority_level": "reputable-public",
+      "trust_tier": "reputable-public",
+      "source_type": "reputable-public",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bitcoin",
+        "solana"
+      ],
+      "parser": "publicaml",
+      "update_mode": "on-demand",
+      "schedule_seconds": 600,
+      "license": "PublicAML API production integration; no bulk redistribution rights assumed.",
+      "commercial_use": "api-integration-only",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "intelapi.publicaml.org"
+      ],
+      "enabled": true,
+      "required": false,
+      "key": "publicaml",
+      "display_name": "PublicAML",
+      "url": "https://intelapi.publicaml.org/v2/enrich"
+    },
+    {
+      "key": "eagle_virtual",
+      "display_name": "Eagle Virtual",
+      "authority_level": "third-party",
+      "trust_tier": "licensed-only",
+      "source_type": "licensed-only",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "polygon",
+        "solana",
+        "bitcoin"
+      ],
+      "parser": "eagle_virtual",
+      "update_mode": "on-demand",
+      "schedule_seconds": 0,
+      "license": "https://eaglevirtual.com/license; product-use rights and attribution must be confirmed; no bulk reconstruction.",
+      "commercial_use": "written-product-use-approval-required",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "eaglevirtual.com"
+      ],
+      "enabled": false,
+      "status": "validated-on-demand",
+      "api_version": "2.0.0",
+      "btc_scope": "sanctions_only",
+      "free_daily_checks": 1000,
+      "batch_cost": "One check per address, not per HTTP request",
+      "url": "https://eaglevirtual.com/api"
+    },
+    {
+      "key": "achivx_stablescan",
+      "display_name": "ACHIVX Stablecoin Scanner",
+      "authority_level": "external",
+      "trust_tier": "community",
+      "source_type": "external_aml_api",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "bsc",
+        "base",
+        "optimism",
+        "arbitrum",
+        "solana"
+      ],
+      "parser": "achivx_evaluation",
+      "update_mode": "on_demand",
+      "schedule_seconds": 0,
+      "license": "API Outputs: perpetual commercial license; public site CC BY 4.0; no API proxy/resale or substitute feed",
+      "commercial_use": "permitted-with-api-restrictions",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "stablescan.achivx.com"
+      ],
+      "enabled": false,
+      "status": "integrated",
+      "base_url": "https://stablescan.achivx.com",
+      "api_version": "v1",
+      "auth": "optional_api_key",
+      "auth_header": "X-API-Key",
+      "rate_limit_global_per_minute": 1200,
+      "rate_limit_default_key_per_minute": 120,
+      "unsupported_chains": [
+        "bitcoin",
+        "polygon"
+      ],
+      "require_explicit_chain": true,
+      "preserve_transaction_evidence": true,
+      "preserve_finality": true,
+      "unknown_is_clean": false,
+      "solana_freeze_coverage": false,
+      "terms_url": "https://stablescan.achivx.com/terms",
+      "verified_at": "2026-12-06",
+      "categories": [
+        "issuer_freeze",
+        "issuer_unfreeze",
+        "asset_seizure",
+        "sanctions",
+        "entity_attribution",
+        "indirect_exposure",
+        "counterparty_analysis"
+      ],
+      "commercial_data_storage": "permitted",
+      "commercial_data_distribution": "permitted",
+      "api_proxy_resale": "prohibited",
+      "integration_scope": "backend_on_demand_observations_review_only",
+      "wallet_supported_networks": [
+        "tronMainnet",
+        "ethereum",
+        "solana"
+      ]
+    },
+    {
+      "key": "trustsniffer_freezes",
+      "display_name": "TrustSniffer · issuer history",
+      "authority_level": "community",
+      "trust_tier": "community",
+      "source_type": "bulk_address_feed",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "polygon"
+      ],
+      "parser": "trustsniffer_freezes",
+      "managed_by": "bulk_feeds",
+      "update_mode": "full",
+      "schedule_seconds": 86400,
+      "license": "CC BY 4.0; attribution: TrustSniffer, https://trustsniffer.com/usdt-freeze-tracker",
+      "commercial_use": "permitted-with-attribution",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "trustsniffer.com",
+        "github.com",
+        "raw.githubusercontent.com",
+        "tronscan.org",
+        "etherscan.io",
+        "polygonscan.com"
+      ],
+      "enabled": false,
+      "status": "integrated",
+      "require_onchain_verification": true,
+      "independent_risk_signal": false,
+      "preserve_transaction_hash": true,
+      "preserve_block_number": true,
+      "preserve_log_index": true,
+      "unknown_is_clean": false,
+      "url": "https://github.com/trustsniffer/trustsniffer-security-research",
+      "tokens": [
+        "USDT",
+        "USDC"
+      ]
+    },
+    {
+      "key": "shixpeer_branches",
+      "display_name": "Shixpeer · full branch analysis",
+      "authority_level": "internal",
+      "trust_tier": "internal",
+      "source_type": "internal_analysis",
+      "networks": [
+        "tronMainnet",
+        "ethereum",
+        "polygon"
+      ],
+      "parser": "branch_receipts",
+      "update_mode": "on-demand",
+      "schedule_seconds": 0,
+      "license": "Public blockchain receipts with attributed list matches; preserve each original source license.",
+      "commercial_use": "source-specific",
+      "automatic_enforcement": false,
+      "evidence_hosts": [
+        "tronscan.org",
+        "etherscan.io",
+        "polygonscan.com"
+      ],
+      "enabled": false,
+      "status": "integrated",
+      "period": "allTime",
+      "direction": "incoming",
+      "assets": [
+        "USDT",
+        "USDC",
+        "USDC.e"
+      ],
+      "managed_by": "branch_queue",
+      "no_branch_count_cutoff": true
+    }
+
+  ]
+}

@@ -1,0 +1,5 @@
+Ransomwhere: A Crowdsourced Ransomware Payment Dataset
+Jack Cable (2024). DOI: https://doi.org/10.5281/zenodo.6512122
+Source: https://ransomwhe.re/ — https://api.ransomwhe.re/export
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Addresses have a 90-day publication delay. Normalized for supported chain identities. Reports are public claims, not sanctions designations.

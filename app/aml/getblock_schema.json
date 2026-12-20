@@ -1,0 +1,474 @@
+{
+  "$comment": "Verified GetBlock public OpenAPI AML 1.0, https://services.getblock.io/v1/docs, retrieved 2026-11-23. Only published response definitions; no invented provider fields.",
+  "components": {
+    "schemas": {
+      "AMLTransactionReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "riskScore",
+          "counterparties",
+          "activityExposure",
+          "complianceExposure",
+          "counterpartyExposure"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ]
+          },
+          "riskScore": {
+            "type": "number",
+            "format": "double"
+          },
+          "counterparties": {
+            "$ref": "#/components/schemas/AMLCounterparties"
+          },
+          "activityExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "complianceExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "counterpartyExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "unclassifiedExposure": {
+            "$ref": "#/components/schemas/AMLUnclassifiedExposure"
+          }
+        }
+      },
+      "AMLUnclassifiedExposure": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "share"
+        ],
+        "description": "Exposure share that is not assigned to a named public category.",
+        "properties": {
+          "share": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AMLRiskTag": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "share"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/AMLTaxonomyCategory"
+          },
+          "share": {
+            "type": "number",
+            "format": "double",
+            "description": "Category share of the component exposure; this is not a risk score.",
+            "example": 19.45
+          },
+          "authorities": {
+            "type": "array",
+            "description": "Sanctions exposure split by publicly identified authority.",
+            "items": {
+              "$ref": "#/components/schemas/AMLAuthorityShare"
+            }
+          },
+          "details": {
+            "type": "array",
+            "description": "Public details whose shares reconcile to the grouped category share.",
+            "items": {
+              "$ref": "#/components/schemas/AMLDetailShare"
+            }
+          },
+          "authorityNotProvidedShare": {
+            "type": "number",
+            "format": "double",
+            "description": "Sanctions exposure for which no public authority is identified."
+          }
+        }
+      },
+      "AMLDetailShare": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "share"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Reviewed detail contributing to a grouped compliance category.",
+            "enum": [
+              "sanctionsRestrictedJurisdiction",
+              "fatfCallForActionJurisdiction",
+              "enforcementAction",
+              "politicallyExposedPerson",
+              "administrativeViolation",
+              "civilLitigation",
+              "assetSeizure"
+            ]
+          },
+          "share": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AMLAuthorityShare": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authority",
+          "share"
+        ],
+        "properties": {
+          "authority": {
+            "type": "string",
+            "description": "Authority associated with this portion of sanctions exposure.",
+            "enum": [
+              "UK",
+              "EU",
+              "UN"
+            ]
+          },
+          "share": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "AMLTaxonomyCategory": {
+        "type": "string",
+        "description": "Stable GetBlock AML category.",
+        "enum": [
+          "hacking",
+          "userAccountCompromise",
+          "extortionActivity",
+          "fraudulentSchemes",
+          "stolenAssets",
+          "darknetActivity",
+          "drugTrafficking",
+          "weaponsTrafficking",
+          "childAbuse",
+          "humanExploitation",
+          "terrorismFinancing",
+          "extremistActivity",
+          "weaponsProliferationFinancing",
+          "transactionObfuscation",
+          "gambling",
+          "illegalActivity",
+          "sanctionsExposure",
+          "jurisdictionalRiskContext",
+          "limitedComplianceControls",
+          "regulatoryAttention",
+          "otherComplianceRisk",
+          "centralizedExchange",
+          "offExchangeTrading",
+          "decentralizedExchange",
+          "lendingService",
+          "stakingService",
+          "walletService",
+          "custodyService",
+          "digitalAssetPayments",
+          "digitalMarketplace",
+          "investmentFunding",
+          "charitableActivity",
+          "miningActivity",
+          "blockchainEntertainment",
+          "tokenFaucet",
+          "smartContract",
+          "technologyInfrastructure",
+          "governanceEntity",
+          "civicInstitution",
+          "adultContentService",
+          "assetRestriction",
+          "unclassifiedRisk"
+        ]
+      },
+      "AMLCounterparties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "in",
+          "out"
+        ],
+        "properties": {
+          "in": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "out": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "AMLAddressReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "overallRiskScore",
+          "breakdown",
+          "attribution"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "enum": [
+              "1.0"
+            ],
+            "description": "Version of the customer-facing JSON schema."
+          },
+          "overallRiskScore": {
+            "type": "number",
+            "format": "double"
+          },
+          "breakdown": {
+            "$ref": "#/components/schemas/AMLOverallBreakdown"
+          },
+          "attribution": {
+            "$ref": "#/components/schemas/AMLOverallAttribution"
+          },
+          "reportId": {
+            "type": "string",
+            "description": "Identifier for this screening report."
+          }
+        }
+      },
+      "AMLOverallAttribution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cluster"
+        ],
+        "properties": {
+          "owners": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cluster": {
+            "$ref": "#/components/schemas/AMLCluster"
+          },
+          "assetRestrictions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLAssetRestriction"
+            }
+          }
+        }
+      },
+      "AMLAssetRestriction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset"
+        ],
+        "properties": {
+          "asset": {
+            "type": "string",
+            "enum": [
+              "busd",
+              "dai",
+              "pyusd",
+              "tusd",
+              "usdc",
+              "usdt"
+            ]
+          }
+        }
+      },
+      "AMLCluster": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "score"
+        ],
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "score": {
+            "type": "number",
+            "format": "double"
+          },
+          "activityExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "complianceExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "counterpartyExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "unclassifiedExposure": {
+            "$ref": "#/components/schemas/AMLUnclassifiedExposure"
+          }
+        }
+      },
+      "AMLOverallBreakdown": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exposure",
+          "externalReports",
+          "fatf",
+          "tokenFlags"
+        ],
+        "properties": {
+          "exposure": {
+            "$ref": "#/components/schemas/AMLRiskComponent"
+          },
+          "externalReports": {
+            "$ref": "#/components/schemas/AMLRiskComponent"
+          },
+          "fatf": {
+            "$ref": "#/components/schemas/AMLRiskComponent"
+          },
+          "tokenFlags": {
+            "$ref": "#/components/schemas/AMLRiskComponent"
+          }
+        }
+      },
+      "AMLRiskComponent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "score"
+        ],
+        "properties": {
+          "score": {
+            "type": "number",
+            "format": "double"
+          },
+          "activityExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "complianceExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "counterpartyExposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskTag"
+            }
+          },
+          "unclassifiedExposure": {
+            "$ref": "#/components/schemas/AMLUnclassifiedExposure"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AMLRiskFlag"
+            }
+          }
+        }
+      },
+      "AMLRiskFlag": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "count"
+        ],
+        "properties": {
+          "flow": {
+            "type": "string",
+            "description": "Whether the funds moved in or out.",
+            "enum": [
+              "in",
+              "out"
+            ]
+          },
+          "category": {
+            "$ref": "#/components/schemas/AMLTaxonomyCategory"
+          },
+          "count": {
+            "type": "number",
+            "format": "double",
+            "description": "Amount or occurrence count reported for the interaction."
+          },
+          "asset": {
+            "type": "string",
+            "description": "Reviewed asset symbol; present only for an asset restriction.",
+            "enum": [
+              "busd",
+              "dai",
+              "pyusd",
+              "tusd",
+              "usdc",
+              "usdt"
+            ]
+          },
+          "authorities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "UK",
+                "EU",
+                "UN"
+              ]
+            }
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "sanctionsRestrictedJurisdiction",
+                "fatfCallForActionJurisdiction",
+                "enforcementAction",
+                "politicallyExposedPerson",
+                "administrativeViolation",
+                "civilLitigation",
+                "assetSeizure"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

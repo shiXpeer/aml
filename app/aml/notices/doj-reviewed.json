@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "caseId": "1:26-cv-04150",
+      "filedAt": "2026-11-23",
+      "role": "subject_of_forfeiture_complaint",
+      "reviewedAt": "2026-12-02",
+      "reviewer": "Shixpeer source review: paragraph 3, Subject Addresses A-JJ, original PDF and rendered pages",
+      "url": "https://www.justice.gov/usao-dc/media/1473936/dl?inline",
+      "sha256": "034c90959e58d4feb0f8df0be96863a9b6b4f06257355467e66dddeee7a0940d",
+      "addresses": [
+        {
+          "network": "ethereum",
+          "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+          "subjectLabel": "A"
+        },
+        {
+          "network": "ethereum",
+          "address": "0xa97bf7836f8a08f9ed91d41453d371493fae8d10",
+          "subjectLabel": "B"
+        },
+        {
+          "network": "ethereum",
+          "address": "0xb3ddec0ccc5c3ba733fcdf5a15f98c95ec5a5fdb",
+          "subjectLabel": "C"
+        },
+        {
+          "network": "ethereum",
+          "address": "0xc39e690bea48448cc47e7acddfe30e6453e09824",
+          "subjectLabel": "D"
+        },
+        {
+          "network": "ethereum",
+          "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+          "subjectLabel": "E"
+        },
+        {
+          "network": "polygon",
+          "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+          "subjectLabel": "F"
+        },
+        {
+          "network": "ethereum",
+          "address": "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055",
+          "subjectLabel": "O"
+        },
+        {
+          "network": "polygon",
+          "address": "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055",
+          "subjectLabel": "P"
+        },
+        {
+          "network": "solana",
+          "address": "FzbcyEZ9m8xjtergWgWDq7mfPoHEbboBF791B6cTpzbq",
+          "subjectLabel": "U"
+        },
+        {
+          "network": "ethereum",
+          "address": "0x8c1c499b1796d7f3c2521ac37186b52de024e58c",
+          "subjectLabel": "V"
+        }
+      ],
+      "totalSubjectPositions": 36,
+      "unsupportedPositions": 26
+    }
+  ]
+}

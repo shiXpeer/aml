@@ -1,0 +1,43 @@
+[project]
+name = "shixpeer-aml"
+version = "1.0.0"
+description = "Self-hosted address screening API and source registry"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14",
+  "cryptography>=43",
+  "pycryptodome>=3.23,<4",
+  "fastapi>=0.115",
+  "email-validator>=2.2,<3",
+  "httpx[http2]>=0.27",
+  "jsonschema>=4.23,<5",
+  "PyYAML>=6,<7",
+  "beautifulsoup4>=4.12,<5",
+  "openpyxl>=3.1,<4",
+  "pypdf>=6,<7",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.6",
+  "redis>=5.2",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.32",
+  "websockets>=13",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app" = ["tron_tariffs.json"]
+"app.aml" = ["getblock_schema.json", "notices/*.txt", "notices/*.json"]
+"app.public" = ["assets/*"]
