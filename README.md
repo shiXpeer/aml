@@ -6,22 +6,53 @@ per-source progress and an OpenAPI interface. Extracted from Shixpeer Wallet's A
 **Screening is informational. A missing match is not proof of safety. Unavailable
 sources remain unavailable, never a successful clean result.**
 
-## Install with one command
+## Run the Docker Hub image
 
-Requires Docker Engine with Docker Compose v2 and Git (Linux/macOS):
+Prebuilt image: [`shixpeer/aml:0.2.0`](https://hub.docker.com/r/shixpeer/aml)
+(`linux/amd64` and `linux/arm64`). No Git checkout or local build is needed.
+
+### Use your existing PostgreSQL database
+
+Create a private `aml.env` file (`chmod 600 aml.env`):
+
+```dotenv
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@YOUR_POSTGRES_HOST:5432/YOUR_DATABASE
+AML_API_KEYS=YOUR_RANDOM_API_KEY
+AML_INTERNAL_KEY=ANOTHER_RANDOM_KEY
+AML_ENABLED=true
+AML_COLLECTORS_ENABLED=true
+```
+
+Generate each key separately with `openssl rand -hex 32`. Use a database hostname
+reachable from the container, not `localhost`. For an existing Wallet schema add
+`AML_AUTO_CREATE_SCHEMA=false`; run only one collector against that database.
+
+Start the API with one command:
+
+```sh
+docker run -d --name shixpeer-aml --restart unless-stopped --env-file ./aml.env -p 127.0.0.1:8787:8787 --log-opt max-size=10m --log-opt max-file=3 shixpeer/aml:0.2.0
+```
+
+If PostgreSQL is another Docker container, add `--network YOUR_DATABASE_NETWORK`
+before the image name. This starts only the API and reuses your database; it does
+not create another PostgreSQL container or replace existing data.
+
+Open <http://127.0.0.1:8787/docs>. Configure your own provider keys and permissions
+as described in [deployment](docs/DEPLOYMENT.md) and [source policy](docs/SOURCES.md).
+The first source download takes time; incomplete source coverage is reported explicitly.
+
+### New installation with PostgreSQL included
+
+For a new standalone installation, the Compose installer generates unique keys
+and starts the published image together with a persistent PostgreSQL container:
 
 ```sh
 git clone https://github.com/shiXpeer/aml.git && cd aml && ./scripts/install.sh
 ```
 
-Open <http://127.0.0.1:8787/docs>. The installer pulls `shixpeer/aml:0.2.0`,
-generates unique database/API credentials and starts the API and PostgreSQL.
-Credentials are saved only in `.env`; the service binds to loopback by default.
-The first source download takes time; incomplete source coverage is reported explicitly.
-
-To build locally instead: copy `.env.example` to `.env`, generate three independent
-random secrets (at least 32 bytes), then `docker compose up -d --build --wait`.
-Do not use the empty example credentials on a running service.
+This optional installer requires Git and Docker Compose v2. It pulls the Docker Hub
+image; it does not build the application. Do not use it to replace an existing database.
+To build from source instead, configure `.env` then run `docker compose up -d --build --wait`.
 
 ## Call the API
 
@@ -92,5 +123,5 @@ Code is MIT licensed; third-party source data keeps its own license.
 
 ## Maintainer
 
-Maintained by [Kyryl Karkhov / Shixpeer](https://github.com/shiXpeer).
+Maintained by [Shixpeer](https://github.com/shiXpeer).
 Support: karkhov@shixpeer.com.
