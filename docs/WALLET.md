@@ -14,12 +14,11 @@ AML_SERVICE_FALLBACK=true
 AML_SERVICE_TIMEOUT_SECONDS=180
 ```
 
-Wallet sends the `wallet` profile with its source feature flags. The service must
-have corresponding provider configuration/permissions; a client cannot enable a
-provider disabled by the service. Existing provider cache/evidence and incoming
-history are preserved during the initial deployment by using the existing database.
-The internal service is reachable only inside the Docker network, not the public proxy.
-Third-party API users must use a separate deployment/database with the public profile.
+The service owns one source configuration for Wallet, web and external API keys.
+Legacy `profile` and `features` request fields are ignored for compatibility; they
+cannot alter the source set. Existing reports, cache and incoming history are
+preserved in the common screening database. API jobs remain scoped to their key:
+a caller cannot read another key's jobs or native Wallet reports.
 
 For a staged rollout the old collector can remain active while the new service uses
 `AML_COLLECTORS_ENABLED=false`. After validation collector ownership can be moved

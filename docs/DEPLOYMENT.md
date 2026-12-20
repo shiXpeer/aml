@@ -1,6 +1,6 @@
 # Deployment
 
-Docker image: `shixpeer/aml:0.1.1`. Default HTTP port: 8787. Run behind a TLS reverse
+Docker image: `shixpeer/aml:0.2.0`. Default HTTP port: 8787. Run behind a TLS reverse
 proxy for remote use. Do not expose PostgreSQL. Do not expose the internal Wallet
 credential or use it for third-party tenants. Use a distinct random API key per tenant.
 Rotate keys by changing `AML_API_KEYS` and recreating the API container.
@@ -33,12 +33,25 @@ PostgreSQL row locks and leases; interrupted jobs become eligible for recovery.
 API access logging is disabled to avoid logging checked addresses or credentials.
 Do not enable request-body logging at your reverse proxy.
 
+## Reuse an existing database
+
+The API container can use your existing PostgreSQL server. Set `DATABASE_URL` to
+that database and `AML_AUTO_CREATE_SCHEMA=false` for an existing Wallet schema.
+Run the API service only; the bundled Compose PostgreSQL service is for a new,
+standalone installation. Do not initialize a fresh database over production data.
+
+Back up both databases before consolidating an earlier split deployment. Retain the
+current Wallet database as authoritative, insert missing API jobs and their reports,
+verify every copied field and preserve API keys. Switch traffic only after validation.
+Stop and remove the obsolete API/PostgreSQL containers after verifying old report
+access; retain the database volume and backup for rollback.
+
 ## Publish your own image
 
 ```sh
 docker login
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t YOUR_NAMESPACE/aml:0.1.1 --push .
+  -t YOUR_NAMESPACE/aml:0.2.0 --push .
 ```
 
 The GitHub workflow publishes a version tag and `latest` on a version release tag,

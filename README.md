@@ -14,7 +14,7 @@ Requires Docker Engine with Docker Compose v2 and Git (Linux/macOS):
 git clone https://github.com/shiXpeer/aml.git && cd aml && ./scripts/install.sh
 ```
 
-Open <http://127.0.0.1:8787/docs>. The installer pulls `shixpeer/aml:0.1.1`,
+Open <http://127.0.0.1:8787/docs>. The installer pulls `shixpeer/aml:0.2.0`,
 generates unique database/API credentials and starts the API and PostgreSQL.
 Credentials are saved only in `.env`; the service binds to loopback by default.
 The first source download takes time; incomplete source coverage is reported explicitly.
@@ -51,9 +51,9 @@ Free incomplete provider lookups also use the existing durable source retry work
 
 The source of truth is [`config/aml_sources.yaml`](config/aml_sources.yaml).
 Open source code does **not** license third-party datasets or API responses.
-The public profile disables provider integrations requiring separate product/API
-permission. Configure only sources whose terms you can meet, preserve attribution,
-and obtain your own keys. Never upload keys, customer reports or raw proprietary feeds.
+Every client uses the same server-side source policy. There is no reduced public
+profile. Configure sources whose terms you can meet, preserve attribution and obtain
+your own keys. Provider credentials and datasets are not bundled in the image. Never upload keys, customer reports or raw proprietary feeds.
 Updating the registry does not install arbitrary code: parser implementations and
 policy changes are reviewed together. See [source policy](docs/SOURCES.md).
 

@@ -42,12 +42,7 @@ class Check(BaseModel):
     targetType: str = Field(default='address',pattern='^(address|transaction)$')
     target: str = Field(min_length=1,max_length=128)
     idempotencyKey: str = Field(min_length=8,max_length=96)
-    profile: str = Field(default='public',pattern='^(public|wallet)$')
-    public: bool = False
-    indexedRelationships: bool = True
-    liveIssuer: bool = True
-    providerLookup: bool = True
-    features: dict[str,bool] = Field(default_factory=dict, max_length=64)
+
 
 
 def credential(authorization: str = Header(default='')):
@@ -79,20 +74,12 @@ class JobProgress:
         self.inner.outcome(item); self.save()
 
 
-def configured(body):
-    settings=get_settings()
-    updates={'aml_paid_enabled':False,'aml_getblock_api_key':''}
-    if body.profile=='public':
-        # Third-party API output redistribution is never implied by an API key.
-        for name in ('goplus','publicaml','bewary','eagle_virtual','achivx','wallet_attribution','opensanctions'):
-            field='aml_'+name+'_enabled'
-            if field in type(settings).model_fields: updates[field]=False
-        updates['aml_eagle_product_use_approved']=False
-        updates['aml_optional_sources']=''
-    for key,value in body.features.items():
-        if key.startswith('aml_') and key.endswith('_enabled') and key in type(settings).model_fields:
-            updates[key] = bool(getattr(settings,key)) and value
-    return settings.model_copy(update=updates)
+def configured(body=None):
+    """One deployment-wide source policy for every API key and client."""
+    return get_settings().model_copy(update={
+        'aml_paid_enabled': False,
+        'aml_getblock_api_key': '',
+    })
 
 
 def execute(identity):
@@ -100,10 +87,10 @@ def execute(identity):
         row=s.get(Job,identity); body=Check.model_validate(row.request)
         settings=configured(body)
         adapters=build_adapters(settings)
-        service=AMLService(settings,adapters,public=body.public,indexed_relationships=body.indexedRelationships)
+        service=AMLService(settings,adapters,public=False,indexed_relationships=True)
         progress=JobProgress(identity,settings,body.network)
         try:
-            payload,version=service.basic_payload(s,body.network,body.targetType,body.target,publicaml_requested=body.providerLookup,live_issuer=body.liveIssuer,progress=progress)
+            payload,version=service.basic_payload(s,body.network,body.targetType,body.target,publicaml_requested=True,live_issuer=True,progress=progress)
             from app.aml.models import AMLReport
             report=AMLReport(cache_key='api:'+identity+':'+str(time.time_ns()),network=body.network,target_type=body.targetType,target=body.target,mode='basic',created_at=utcnow(),expires_at=utcnow()+timedelta(minutes=5),payload={'basic':payload,'external':None,'assessment':{'riskLevel':payload.get('riskLevel','unknown')}})
             s.add(report);s.flush()
@@ -153,19 +140,19 @@ async def lifespan(app):
     stop.set()
     for worker in workers:worker.join(timeout=3)
 
-app=FastAPI(title='Shixpeer AML API',version='0.1.1',lifespan=lifespan,root_path=os.getenv('AML_ROOT_PATH',''))
+app=FastAPI(title='Shixpeer AML API',version='0.2.0',lifespan=lifespan,root_path=os.getenv('AML_ROOT_PATH',''))
 @app.exception_handler(ServiceError)
 async def service_error(request,error):return JSONResponse({'detail':error.message,'code':error.code},status_code=error.status)
 
 @app.get('/health')
 def health():
     with db.SessionLocal() as s:s.execute(text('SELECT 1'))
-    return {'status':'ok','version':'0.1.1'}
+    return {'status':'ok','version':'0.2.0'}
 
 @app.get('/v1/sources')
 def sources(auth=Depends(credential)):
     from app.aml.models import AMLSource
-    rows=list(load(configured(Check(network='tronMainnet',target='catalog',idempotencyKey='catalog-read',profile='wallet' if auth[1] else 'public'))).values())
+    rows=list(load(configured()).values())
     with db.SessionLocal() as s:
         for row in rows:
             source=s.get(AMLSource,row['key'])
@@ -175,8 +162,6 @@ def sources(auth=Depends(credential)):
 @app.post('/v1/checks',status_code=202)
 def create(body:Check,auth=Depends(credential)):
     owner,internal=auth
-    if body.profile=='wallet' and not internal:raise HTTPException(403,'Wallet profile requires an internal key')
-    if not internal and body.features:raise HTTPException(403,'Provider overrides are internal only')
     body.target=target(body.network,body.targetType,body.target)
     with db.SessionLocal() as s:
         from app.aml.collectors import lock
@@ -184,7 +169,7 @@ def create(body:Check,auth=Depends(credential)):
         lock(s,'api:'+owner+':'+body.idempotencyKey)
         row=s.scalar(select(Job).where(Job.owner==owner,Job.request_key==body.idempotencyKey))
         if row:
-            if row.request != body.model_dump():raise HTTPException(409,'Idempotency key already used for a different request')
+            if Check.model_validate(row.request).model_dump() != body.model_dump():raise HTTPException(409,'Idempotency key already used for a different request')
             return document(row)
         from sqlalchemy import func
         active=s.scalar(select(func.count()).select_from(Job).where(Job.owner==owner,Job.state.in_(['queued','running'])))
