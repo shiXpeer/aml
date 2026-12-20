@@ -1,7 +1,7 @@
 """Standalone AML API. Wallet compatibility uses a separate internal credential."""
 from contextlib import asynccontextmanager
 from datetime import timedelta
-import hashlib, hmac, os, secrets, threading, time, uuid
+import hashlib, hmac, os, secrets, threading, time, uuid, logging
 from types import SimpleNamespace
 from fastapi import FastAPI, Depends, Header, HTTPException, Response
 from fastapi.responses import JSONResponse
@@ -110,7 +110,8 @@ def execute(identity):
             row=s.get(Job,identity); row.result={'payload':payload,'version':version,'reportId':str(report.id)}; row.state='complete';row.error=None;row.updated=utcnow();s.commit()
             from app.aml.source_retry import ensure
             ensure(s,report)
-        except Exception:
+        except Exception as error:
+            logging.getLogger('shixpeer.aml.api').warning('Screening job failed (%s)',type(error).__name__)
             s.rollback();row=s.get(Job,identity);row.state='failed';row.error='Screening could not be completed; retry this check.';row.updated=utcnow();s.commit()
         finally:
             for adapter in adapters.values():
@@ -152,18 +153,24 @@ async def lifespan(app):
     stop.set()
     for worker in workers:worker.join(timeout=3)
 
-app=FastAPI(title='Shixpeer AML API',version='0.1.0',lifespan=lifespan,root_path=os.getenv('AML_ROOT_PATH',''))
+app=FastAPI(title='Shixpeer AML API',version='0.1.1',lifespan=lifespan,root_path=os.getenv('AML_ROOT_PATH',''))
 @app.exception_handler(ServiceError)
 async def service_error(request,error):return JSONResponse({'detail':error.message,'code':error.code},status_code=error.status)
 
 @app.get('/health')
 def health():
     with db.SessionLocal() as s:s.execute(text('SELECT 1'))
-    return {'status':'ok','version':'0.1.0'}
+    return {'status':'ok','version':'0.1.1'}
 
 @app.get('/v1/sources')
 def sources(auth=Depends(credential)):
-    return {'sources':list(load(configured(Check(network='tronMainnet',target='catalog',idempotencyKey='catalog-read',profile='wallet' if auth[1] else 'public'))).values())}
+    from app.aml.models import AMLSource
+    rows=list(load(configured(Check(network='tronMainnet',target='catalog',idempotencyKey='catalog-read',profile='wallet' if auth[1] else 'public'))).values())
+    with db.SessionLocal() as s:
+        for row in rows:
+            source=s.get(AMLSource,row['key'])
+            row['sync']={'status':source.status,'datasetVersion':source.version,'verifiedAt':iso(source.verified_at),'expiresAt':iso(source.expires_at)} if source else {'status':'not_synced'}
+    return {'sources':rows}
 
 @app.post('/v1/checks',status_code=202)
 def create(body:Check,auth=Depends(credential)):

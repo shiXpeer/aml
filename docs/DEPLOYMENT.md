@@ -1,6 +1,6 @@
 # Deployment
 
-Docker image: `shixpeer/aml:0.1.0`. Default HTTP port: 8787. Run behind a TLS reverse
+Docker image: `shixpeer/aml:0.1.1`. Default HTTP port: 8787. Run behind a TLS reverse
 proxy for remote use. Do not expose PostgreSQL. Do not expose the internal Wallet
 credential or use it for third-party tenants. Use a distinct random API key per tenant.
 Rotate keys by changing `AML_API_KEYS` and recreating the API container.
@@ -38,9 +38,14 @@ Do not enable request-body logging at your reverse proxy.
 ```sh
 docker login
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t YOUR_NAMESPACE/aml:0.1.0 --push .
+  -t YOUR_NAMESPACE/aml:0.1.1 --push .
 ```
 
 The GitHub workflow publishes a version tag and `latest` on a version release tag,
 using repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. Configure these
 in GitHub Actions settings; never put the token in source or an issue.
+
+Issue another self-hosted tenant key with `python3 scripts/api-key.py`. It appends a
+new independent key to your local `.env`, recreates only the API and prints the key
+once in your local terminal. Treat that output as a password. To revoke a key,
+remove it from `AML_API_KEYS` and recreate the API. Each key has a separate job namespace.

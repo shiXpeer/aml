@@ -1,6 +1,6 @@
 services:
   api:
-    image: ${AML_IMAGE:-shixpeer/aml:0.1.0}
+    image: ${AML_IMAGE:-shixpeer/aml:0.1.1}
     build: .
     env_file: .env
     environment:

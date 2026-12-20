@@ -21,7 +21,7 @@ history are preserved during the initial deployment by using the existing databa
 The internal service is reachable only inside the Docker network, not the public proxy.
 Third-party API users must use a separate deployment/database with the public profile.
 
-During the first rollout the old collector remains active, and the new service uses
+For a staged rollout the old collector can remain active while the new service uses
 `AML_COLLECTORS_ENABLED=false`. After validation collector ownership can be moved
 using `AML_SERVICE_COLLECTORS_LOCAL=false` on the Wallet worker and
 `AML_COLLECTORS_ENABLED=true` on the AML service. Do not run both collectors normally.
@@ -35,3 +35,6 @@ transport failure runs the existing local engine, never fabricates a clean resul
 `AML_INTELLIGENCE_V2_ENABLED=true` uses a different legacy intelligence API path;
 keep it false during this migration. That path is not a supported remote compatibility
 contract in v0.1. The deployed Wallet currently uses the Basic engine path.
+
+The hosted Shixpeer deployment now runs the standalone collector and has local
+Wallet collectors disabled. Its saved rollback restores the original collector owner.

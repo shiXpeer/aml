@@ -14,7 +14,7 @@ Requires Docker Engine with Docker Compose v2 and Git (Linux/macOS):
 git clone https://github.com/shiXpeer/aml.git && cd aml && ./scripts/install.sh
 ```
 
-Open <http://127.0.0.1:8787/docs>. The installer pulls `shixpeer/aml:0.1.0`,
+Open <http://127.0.0.1:8787/docs>. The installer pulls `shixpeer/aml:0.1.1`,
 generates unique database/API credentials and starts the API and PostgreSQL.
 Credentials are saved only in `.env`; the service binds to loopback by default.
 The first source download takes time; incomplete source coverage is reported explicitly.
