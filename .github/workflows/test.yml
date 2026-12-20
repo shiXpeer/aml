@@ -9,7 +9,7 @@ jobs:
         image: postgres:17-alpine
         env: {POSTGRES_USER: aml, POSTGRES_DB: aml, POSTGRES_PASSWORD: test-only}
         ports: ['5432:5432']
-        options: --health-cmd 'pg_isready -U aml' --health-interval 5s --health-retries 10
+        options: --health-cmd=pg_isready --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgresql+psycopg://aml:test-only@localhost:5432/aml
       AML_COLLECTORS_ENABLED: 'false'
